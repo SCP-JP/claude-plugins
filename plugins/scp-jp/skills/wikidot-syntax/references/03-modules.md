@@ -92,6 +92,7 @@ ListPages / CountPages は `02-listpages.md` を参照。
 ### Redirect
 `destination="page-name"` または URL。末尾スラッシュでパスマッピング。
 編集するには `…/page/noredirect/true`。
+未ログインで開くと、サーバーが 301 で destination へ転送する。転送できているかは、転送を追わずに状態コードと `Location` を見て確かめる（例: `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' <URL>`）。転送を追う取得は転送先の内容を返すので、転送元の確認には使えない。
 
 ### ThemePreviewer
 `noUi="true"` で UI を隠し、`?theme_url=…` で指定したテーマを適用。
