@@ -92,6 +92,7 @@ ListPages / CountPages は `02-listpages.md` を参照。
 ### Redirect
 `destination="page-name"` または URL。末尾スラッシュでパスマッピング。
 編集するには `…/page/noredirect/true`。
+Redirect を置いたページを開くと、サーバーが 301 で destination へ転送する。転送できているかは、転送を追わずに最初の応答の状態コードと転送先の URL を見て確かめる（例: `curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "https://<サイト>.wikidot.com/<ページ名>"` で `301` と意図した転送先が出る）。転送を追う取得（ブラウザ・`curl -L` など）の最終応答は転送先のページなので、その本文では転送元を確かめられない。
 
 ### ThemePreviewer
 `noUi="true"` で UI を隠し、`?theme_url=…` で指定したテーマを適用。
